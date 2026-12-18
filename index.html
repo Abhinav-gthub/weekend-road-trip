@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>New Year Road Trip 2027 • TVM → Munnar → Palani → Madurai</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            munnar: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            palani: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            },
+            madurai: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+              800: '#9d174d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base & Mobile App Shell */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #064e3b 0%, #0f172a 55%, #4c0519 100%);
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      background: #f8fafc;
+      min-height: 100vh;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hero Floating Particles */
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-120px) scale(0.4); opacity: 0; }
+    }
+    .particle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.95) 0%, rgba(253, 224, 71, 0) 70%);
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    /* Staggered Hero Entrance */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-entrance {
+      opacity: 0;
+      animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.35s; }
+    .delay-4 { animation-delay: 0.48s; }
+
+    /* Animated Route Pill Shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .route-pill {
+      background: linear-gradient(90deg, rgba(255,255,255,0.14) 0%, rgba(253,224,71,0.35) 50%, rgba(255,255,255,0.14) 100%);
+      background-size: 200% auto;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulsing Timeline Dot */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Tab Panel Transition */
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tab-animate {
+      animation: tabFade 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Filter Card Transition */
+    .filter-item {
+      transition: all 0.3s ease;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Hide scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast Notification */
+    #toast {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Centered Mobile App Container -->
+  <div class="app-shell relative mx-auto w-full max-w-md pb-28">
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <header id="overview" class="relative overflow-hidden rounded-b-[2.2rem] bg-gradient-to-br from-emerald-900 via-teal-900 to-rose-950 text-white shadow-xl">
+      <!-- Floating Glowing Particles Container -->
+      <div id="hero-particles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+      <!-- Parallax Misty Mountain & Temple Layered SVG Background -->
+      <div id="parallax-bg" class="absolute inset-x-0 bottom-0 pointer-events-none transition-transform duration-150 ease-out">
+        <svg viewBox="0 0 430 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto opacity-85">
+          <!-- Warm Sunrise Glow -->
+          <circle cx="330" cy="70" r="68" fill="url(#sunGlow)" />
+          <!-- Far Misty Hills -->
+          <path d="M0 155 Q75 95 160 130 T320 110 T430 140 L430 220 L0 220 Z" fill="#065f46" fill-opacity="0.55"/>
+          <!-- Mid Tea Hills -->
+          <path d="M0 175 Q110 115 220 155 T430 135 L430 220 L0 220 Z" fill="#047857" fill-opacity="0.72"/>
+          <!-- Temple Gopuram Silhouette (Right) -->
+          <g transform="translate(322, 82)" fill="#881337" fill-opacity="0.85">
+            <polygon points="28,0 14,68 42,68" />
+            <rect x="19" y="18" width="18" height="4" rx="1" fill="#fbbf24" fill-opacity="0.7"/>
+            <rect x="16" y="32" width="24" height="4" rx="1" fill="#fbbf24" fill-opacity="0.65"/>
+            <rect x="13" y="46" width="30" height="4" rx="1" fill="#fbbf24" fill-opacity="0.6"/>
+            <circle cx="28" cy="-2" r="2.5" fill="#fde047"/>
+          </g>
+          <!-- Foreground Mist Wave -->
+          <path d="M0 198 Q100 170 215 195 T430 185 L430 220 L0 220 Z" fill="#f8fafc" fill-opacity="0.14"/>
+          <defs>
+            <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 70) rotate(90) scale(68)">
+              <stop stop-color="#fde047" stop-opacity="0.65"/>
+              <stop offset="0.6" stop-color="#f59e0b" stop-opacity="0.22"/>
+              <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 px-5 pt-7 pb-9">
+        <!-- Top Date & Share Row -->
+        <div class="flex items-center justify-between gap-2 animate-entrance delay-1">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200 backdrop-blur-md border border-white/20">
+            ✨ Fri Jan 1 – Sun Jan 3, 2027
+          </span>
+          <button onclick="copyWhatsAppSummary()" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/90 hover:bg-emerald-400 active:scale-95 transition px-3 py-1.5 text-xs font-bold text-white shadow-md">
+            <span>📲</span> Share
+          </button>
+        </div>
+
+        <!-- Main Title -->
+        <div class="mt-4 animate-entrance delay-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">New Year Long Weekend</p>
+          <h1 class="mt-1 text-3xl font-black leading-tight tracking-tight text-white">
+            Munnar, Palani &amp; Madurai
+          </h1>
+          <p class="mt-1.5 text-sm text-emerald-100/90">
+            Misty tea hills, sacred hilltop darshan &amp; royal temple heritage.
+          </p>
+        </div>
+
+        <!-- Animated Route Pill Badge -->
+        <div class="mt-4 animate-entrance delay-3">
+          <div class="route-pill inline-flex flex-wrap items-center gap-1 rounded-2xl border border-white/25 px-3.5 py-2 text-[11px] font-bold tracking-wide text-white shadow-inner">
+            <span>🚗 TVM</span>
+            <span class="text-amber-300">→</span>
+            <span>🌿 Munnar</span>
+            <span class="text-amber-300">→</span>
+            <span>🛕 Palani</span>
+            <span class="text-amber-300">→</span>
+            <span>🏛️ Madurai</span>
+            <span class="text-amber-300">→</span>
+            <span>🏡 TVM</span>
+          </div>
+        </div>
+
+        <!-- Animated Trip Stat Counters -->
+        <div class="mt-5 grid grid-cols-4 gap-2 animate-entrance delay-4">
+          <div class="glass-dark rounded-2xl p-2.5 text-center">
+            <div class="text-lg font-extrabold text-amber-300"><span class="stat-counter" data-target="3">0</span></div>
+            <div class="text-[10px] font-medium text-white/80">Days</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-2.5 text-center">
+            <div class="text-lg font-extrabold text-emerald-300"><span class="stat-counter" data-target="2">0</span></div>
+            <div class="text-[10px] font-medium text-white/80">Nights</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-2.5 text-center">
+            <div class="text-lg font-extrabold text-pink-300">~<span class="stat-counter" data-target="820">0</span></div>
+            <div class="text-[10px] font-medium text-white/80">Total km</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-2.5 text-center">
+            <div class="text-lg font-extrabold text-sky-300"><span class="stat-counter" data-target="3">0</span></div>
+            <div class="text-[10px] font-medium text-white/80">Stops</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="px-4 pt-5 space-y-7">
+
+      <!-- SECTION 1: OVERVIEW & IMPORTANT NOTES -->
+      <section class="space-y-3.5">
+        <!-- Return ETA Highlight Card -->
+        <div class="reveal glass-card rounded-3xl p-4 shadow-sm border border-emerald-100">
+          <div class="flex items-start gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-xl">
+              🧭
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Why This Loop Works Best</h2>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                You tackle the winding hill drives up to <strong>Munnar (Day 1)</strong> and down to <strong>Palani (Day 2)</strong> in daylight. On <strong>Day 3 evening</strong>, the Madurai → TVM return is mostly smooth highway!
+              </p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 border border-emerald-200/70">
+                  🏡 Return ETA: Sun 9:00 – 9:30 PM
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                  ⚡ Early option: Leave 12:30 PM → Home ~7:00 PM
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Holiday Alert Card -->
+        <div class="reveal rounded-3xl bg-gradient-to-r from-amber-50 to-rose-50 p-4 border border-amber-200/80 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-lg">
+              ⚠️
+            </div>
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800">New Year Weekend Alert</h3>
+              <ul class="mt-1 space-y-1 text-xs text-slate-700">
+                <li>• Expect holiday crowds at hill viewpoints &amp; temples—arrive early!</li>
+                <li>• <strong>Gandhi Memorial Museum</strong> (Madurai) is <strong>closed on Sundays</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination Showcase Cards (Custom Colorful SVGs) -->
+        <div class="reveal">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <h2 class="text-sm font-extrabold text-slate-900">✨ 3 Iconic Destinations</h2>
+            <span class="text-[11px] font-medium text-slate-500">Swipe →</span>
+          </div>
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 snap-x">
+            <!-- Munnar Card -->
+            <div class="snap-center shrink-0 w-60 rounded-3xl overflow-hidden bg-white shadow-md border border-emerald-100">
+              <div class="h-28 w-full bg-gradient-to-br from-emerald-500 to-teal-700 relative overflow-hidden">
+                <!-- Custom SVG: Munnar Tea Hills -->
+                <svg viewBox="0 0 240 112" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="195" cy="26" r="18" fill="#fef08a" opacity="0.85"/>
+                  <path d="M0 78 Q55 38 120 68 T240 55 L240 112 L0 112 Z" fill="#047857"/>
+                  <path d="M0 90 Q70 55 145 84 T240 72 L240 112 L0 112 Z" fill="#10b981"/>
+                  <path d="M0 100 Q90 78 180 96 T240 90 L240 112 L0 112 Z" fill="#065f46"/>
+                  <path d="M20 88 Q65 72 115 86" stroke="#a7f3d0" stroke-width="1.5" fill="none" opacity="0.5"/>
+                  <path d="M135 84 Q185 70 225 82" stroke="#a7f3d0" stroke-width="1.5" fill="none" opacity="0.5"/>
+                </svg>
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-black/35 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold text-white">Night 1 • Jan 1</span>
+              </div>
+              <div class="p-3">
+                <h3 class="text-sm font-extrabold text-emerald-900">🌿 Munnar</h3>
+                <p class="text-[11px] text-slate-600 mt-0.5">Waterfalls, Tea Museum, Eravikulam &amp; misty viewpoints.</p>
+              </div>
+            </div>
+
+            <!-- Palani Card -->
+            <div class="snap-center shrink-0 w-60 rounded-3xl overflow-hidden bg-white shadow-md border border-amber-100">
+              <div class="h-28 w-full bg-gradient-to-br from-amber-400 to-orange-600 relative overflow-hidden">
+                <!-- Custom SVG: Palani Hilltop Temple -->
+                <svg viewBox="0 0 240 112" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="52" cy="28" r="20" fill="#fef9c3" opacity="0.8"/>
+                  <!-- Hill -->
+                  <path d="M15 112 Q120 22 225 112 Z" fill="#78350f"/>
+                  <path d="M35 112 Q120 38 205 112 Z" fill="#92400e"/>
+                  <!-- Hilltop Temple -->
+                  <g transform="translate(96, 26)">
+                    <rect x="6" y="20" width="36" height="14" rx="2" fill="#fef3c7"/>
+                    <polygon points="24,2 14,20 34,20" fill="#f59e0b"/>
+                    <circle cx="24" cy="2" r="2.5" fill="#fef08a"/>
+                    <rect x="10" y="24" width="4" height="10" fill="#b45309"/>
+                    <rect x="34" y="24" width="4" height="10" fill="#b45309"/>
+                  </g>
+                  <!-- Steps -->
+                  <path d="M120 60 L108 112" stroke="#fde68a" stroke-width="3" stroke-dasharray="4 3"/>
+                </svg>
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-black/35 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold text-white">Day 2 • Evening</span>
+              </div>
+              <div class="p-3">
+                <h3 class="text-sm font-extrabold text-amber-800">🛕 Palani</h3>
+                <p class="text-[11px] text-slate-600 mt-0.5">Sacred Dhandayudhapani Temple darshan &amp; hilltop views.</p>
+              </div>
+            </div>
+
+            <!-- Madurai Card -->
+            <div class="snap-center shrink-0 w-60 rounded-3xl overflow-hidden bg-white shadow-md border border-pink-100">
+              <div class="h-28 w-full bg-gradient-to-br from-rose-600 to-fuchsia-900 relative overflow-hidden">
+                <!-- Custom SVG: Madurai Meenakshi Gopuram -->
+                <svg viewBox="0 0 240 112" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Sky stars -->
+                  <circle cx="40" cy="22" r="2" fill="#fde047" opacity="0.8"/>
+                  <circle cx="200" cy="30" r="2.5" fill="#fde047" opacity="0.7"/>
+                  <!-- Center Gopuram -->
+                  <g transform="translate(86, 12)">
+                    <polygon points="34,0 12,100 56,100" fill="#be185d"/>
+                    <rect x="24" y="14" width="20" height="5" rx="1" fill="#fbbf24"/>
+                    <rect x="21" y="28" width="26" height="5" rx="1" fill="#34d399"/>
+                    <rect x="18" y="42" width="32" height="5" rx="1" fill="#fbbf24"/>
+                    <rect x="15" y="56" width="38" height="5" rx="1" fill="#f472b6"/>
+                    <rect x="12" y="70" width="44" height="6" rx="1" fill="#fbbf24"/>
+                    <rect x="27" y="80" width="14" height="20" rx="2" fill="#4c0519"/>
+                  </g>
+                  <!-- Side Mini Gopurams -->
+                  <polygon points="48,48 34,112 62,112" fill="#881337" opacity="0.85"/>
+                  <polygon points="192,48 178,112 206,112" fill="#881337" opacity="0.85"/>
+                </svg>
+                <span class="absolute top-2.5 left-2.5 rounded-full bg-black/35 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-bold text-white">Night 2 • Jan 2–3</span>
+              </div>
+              <div class="p-3">
+                <h3 class="text-sm font-extrabold text-rose-900">🏛️ Madurai</h3>
+                <p class="text-[11px] text-slate-600 mt-0.5">Meenakshi Temple, Nayakkar Palace &amp; Famous Jigarthanda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE DAY-BY-DAY SCHEDULE -->
+      <section id="schedule" class="scroll-mt-4 space-y-4">
+        <div class="reveal flex items-center justify-between px-1">
+          <div>
+            <h2 class="text-lg font-black text-slate-900">🗓️ Trip Schedule</h2>
+            <p class="text-xs text-slate-500">Tap a day to view the route timeline</p>
+          </div>
+        </div>
+
+        <!-- Day Switcher Tabs -->
+        <div class="reveal grid grid-cols-3 gap-2 rounded-2xl bg-slate-200/80 p-1.5">
+          <button onclick="switchDay(1)" id="tab-day-1" class="day-tab rounded-xl py-2.5 text-xs font-extrabold transition-all bg-emerald-600 text-white shadow-md">
+            Day 1<span class="block text-[10px] font-medium opacity-90">Jan 1 • Munnar</span>
+          </button>
+          <button onclick="switchDay(2)" id="tab-day-2" class="day-tab rounded-xl py-2.5 text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900">
+            Day 2<span class="block text-[10px] font-medium opacity-80">Jan 2 • Palani</span>
+          </button>
+          <button onclick="switchDay(3)" id="tab-day-3" class="day-tab rounded-xl py-2.5 text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900">
+            Day 3<span class="block text-[10px] font-medium opacity-80">Jan 3 • Madurai</span>
+          </button>
+        </div>
+
+        <!-- Timeline Container -->
+        <div id="timeline-container" class="tab-animate"></div>
+      </section>
+
+      <!-- SECTION 3: BUDGET-FRIENDLY STAYS -->
+      <section id="stays" class="scroll-mt-4 space-y-3.5">
+        <div class="reveal flex items-center justify-between px-1">
+          <div>
+            <h2 class="text-lg font-black text-slate-900">🏨 Budget Stays</h2>
+            <p class="text-xs text-slate-500">2 nights • Clean &amp; pocket-friendly picks</p>
+          </div>
+        </div>
+
+        <!-- Stays Filter Pills -->
+        <div class="reveal flex gap-2">
+          <button onclick="filterStays('all')" data-stay-filter="all" class="stay-pill rounded-full px-4 py-1.5 text-xs font-bold bg-slate-900 text-white shadow-sm transition">All Stays</button>
+          <button onclick="filterStays('munnar')" data-stay-filter="munnar" class="stay-pill rounded-full px-4 py-1.5 text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">🌿 Munnar (N1)</button>
+          <button onclick="filterStays('madurai')" data-stay-filter="madurai" class="stay-pill rounded-full px-4 py-1.5 text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">🏛️ Madurai (N2)</button>
+        </div>
+
+        <!-- Stays List -->
+        <div id="stays-list" class="space-y-3"></div>
+      </section>
+
+      <!-- SECTION 4: BUDGET-FRIENDLY FOOD STOPS -->
+      <section id="food" class="scroll-mt-4 space-y-3.5">
+        <div class="reveal flex items-center justify-between px-1">
+          <div>
+            <h2 class="text-lg font-black text-slate-900">🍽️ Budget Food Stops</h2>
+            <p class="text-xs text-slate-500">Local mess, South Indian tiffin &amp; Jigarthanda</p>
+          </div>
+        </div>
+
+        <!-- Food Filter Pills -->
+        <div class="reveal flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterFood('all')" data-food-filter="all" class="food-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold bg-slate-900 text-white shadow-sm transition">All</button>
+          <button onclick="filterFood('munnar')" data-food-filter="munnar" class="food-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">🌿 Munnar</button>
+          <button onclick="filterFood('palani')" data-food-filter="palani" class="food-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">🛕 Palani</button>
+          <button onclick="filterFood('madurai')" data-food-filter="madurai" class="food-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">🏛️ Madurai</button>
+        </div>
+
+        <!-- Food List -->
+        <div id="food-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- SECTION 5: INTERACTIVE PASSENGER CHECKLIST -->
+      <section id="checklist" class="scroll-mt-4 space-y-3.5">
+        <div class="reveal glass-card rounded-3xl p-4 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-black text-slate-900">🎒 Packing Checklist</h2>
+              <p class="text-xs text-slate-500">Saved automatically on your phone</p>
+            </div>
+            <span id="checklist-percent" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">0%</span>
+          </div>
+
+          <!-- Animated Progress Bar -->
+          <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+            <div id="checklist-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-500 via-amber-500 to-rose-500 transition-all duration-500 ease-out"></div>
+          </div>
+
+          <!-- Checklist Items -->
+          <div id="checklist-items" class="mt-4 space-y-2.5"></div>
+
+          <!-- Ready Banner (shown at 100%) -->
+          <div id="checklist-done" class="hidden mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-center text-xs font-bold text-emerald-800">
+            🎉 All packed &amp; road-trip ready! Happy New Year 2027!
+          </div>
+        </div>
+
+        <!-- WhatsApp Share CTA -->
+        <div class="reveal">
+          <button onclick="copyWhatsAppSummary()" class="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-[0.98] transition py-3.5 px-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25">
+            <span>📋</span> Copy Summary for WhatsApp
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== STICKY BOTTOM NAVIGATION ==================== -->
+    <nav class="fixed bottom-0 left-1/2 z-50 w-full max-w-md -translate-x-1/2 border-t border-slate-200/80 bg-white/90 backdrop-blur-xl px-2 py-2 shadow-[0_-8px_25px_rgba(0,0,0,0.08)]">
+      <div class="grid grid-cols-5 gap-1">
+        <a href="#overview" data-nav="overview" class="nav-link flex flex-col items-center justify-center rounded-xl py-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 transition">
+          <span class="text-base leading-none">🗺️</span>
+          <span class="mt-1">Overview</span>
+        </a>
+        <a href="#schedule" data-nav="schedule" class="nav-link flex flex-col items-center justify-center rounded-xl py-1 text-[10px] font-semibold text-slate-500 hover:text-slate-900 transition">
+          <span class="text-base leading-none">🗓️</span>
+          <span class="mt-1">Schedule</span>
+        </a>
+        <a href="#stays" data-nav="stays" class="nav-link flex flex-col items-center justify-center rounded-xl py-1 text-[10px] font-semibold text-slate-500 hover:text-slate-900 transition">
+          <span class="text-base leading-none">🏨</span>
+          <span class="mt-1">Stays</span>
+        </a>
+        <a href="#food" data-nav="food" class="nav-link flex flex-col items-center justify-center rounded-xl py-1 text-[10px] font-semibold text-slate-500 hover:text-slate-900 transition">
+          <span class="text-base leading-none">🍽️</span>
+          <span class="mt-1">Food</span>
+        </a>
+        <a href="#checklist" data-nav="checklist" class="nav-link flex flex-col items-center justify-center rounded-xl py-1 text-[10px] font-semibold text-slate-500 hover:text-slate-900 transition">
+          <span class="text-base leading-none">🎒</span>
+          <span class="mt-1">Checklist</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 z-50 -translate-x-1/2 -translate-y-20 opacity-0 pointer-events-none">
+    <div class="flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-xs font-bold text-white shadow-xl border border-white/15">
+      <span>✅</span>
+      <span id="toast-msg">Trip summary copied for WhatsApp!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. DATA DEFINITIONS ----------
+    const scheduleData = {
+      1: {
+        title: "Day 1 — Fri, Jan 1, 2027",
+        subtitle: "Thiruvananthapuram → Munnar (Night Stay 1)",
+        accent: "emerald",
+        dotColor: "bg-emerald-500 text-emerald-500",
+        badgeBg: "bg-emerald-100 text-emerald-800",
+        items: [
+          { time: "5:00 AM", emoji: "🚗", title: "Depart Thiruvananthapuram", desc: "Approx. 280 km (7–8 hrs including a breakfast stop along the way)." },
+          { time: "12:30 PM – 1:30 PM", emoji: "🏨", title: "Arrive in Munnar & Lunch", desc: "Check into your budget stay, freshen up, and grab lunch in town." },
+          { time: "2:00 PM – 5:30 PM", emoji: "🌿", title: "Munnar Local Sightseeing", desc: "• Attukad Waterfalls (Open 24 hrs)\n• Tea Museum (9:00 AM – 5:00 PM)\n• Ramaswamy Aiyar Headworks Dam & Munnar views (Open 24 hrs)" },
+          { time: "6:30 PM – 8:30 PM", emoji: "🍲", title: "Town Stroll & Early Rest", desc: "Evening walk in Munnar town, budget-friendly dinner & rest early." }
+        ]
+      },
+      2: {
+        title: "Day 2 — Sat, Jan 2, 2027",
+        subtitle: "Munnar → Palani → Madurai (Night Stay 2)",
+        accent: "amber",
+        dotColor: "bg-amber-500 text-amber-500",
+        badgeBg: "bg-amber-100 text-amber-800",
+        items: [
+          { time: "5:30 AM – 7:00 AM", emoji: "🌅", title: "Optional Sunrise View", desc: "Sunrise Munnar (3:30 AM – 11:30 PM) or Kolukkumalai Tea Estate." },
+          { time: "7:30 AM – 11:30 AM", emoji: "🐐", title: "Munnar Morning Circuit", desc: "Breakfast, Eravikulam National Park (7:00 AM – 4:00 PM — arrive early!), Mattupetty Dam & Echo Point (6:00 AM – 7:00 PM)." },
+          { time: "12:00 PM", emoji: "🚗", title: "Check Out & Drive to Palani", desc: "Approx. 120 km scenic hill descent (3.5–4 hrs)." },
+          { time: "4:00 PM – 7:30 PM", emoji: "🛕", title: "Palani Dhandayudhapani Temple", desc: "Open 5:30 AM – 9:30 PM. Buffer 2.5–3 hrs for New Year weekend darshan queues." },
+          { time: "7:30 PM – 8:30 PM", emoji: "🍛", title: "Quick Budget Dinner in Palani", desc: "Refuel with a hearty vegetarian meal before the night drive." },
+          { time: "8:30 PM – 11:00 PM", emoji: "🌙", title: "Drive Palani → Madurai", desc: "Approx. 120 km (~2.5 hrs) & check into your Madurai hotel." }
+        ]
+      },
+      3: {
+        title: "Day 3 — Sun, Jan 3, 2027",
+        subtitle: "Madurai Sightseeing & Return to Thiruvananthapuram",
+        accent: "rose",
+        dotColor: "bg-rose-600 text-rose-600",
+        badgeBg: "bg-rose-100 text-rose-800",
+        items: [
+          { time: "6:30 AM – 9:00 AM", emoji: "🏛️", title: "Meenakshi Amman Temple", desc: "Open 5:00 AM – 12:30 PM & 4:00 PM – 10:00 PM. Arrive early to beat heat & Sunday crowds." },
+          { time: "9:00 AM – 10:00 AM", emoji: "🥞", title: "Traditional South Indian Breakfast", desc: "Fresh idli, dosa & filter coffee near Madurai Main." },
+          { time: "10:00 AM – 1:00 PM", emoji: "👑", title: "Madurai Heritage Circuit", desc: "• Pudhu Mandapam\n• Thirumalai Nayakkar Palace\n• Arulmigu Koodal Azhagar Temple (closes at 12:00 PM)" },
+          { time: "1:00 PM – 2:30 PM", emoji: "🍨", title: "Lunch + Famous Jigarthanda", desc: "Classic Madurai lunch followed by chilled Jigarthanda." },
+          { time: "2:30 PM – 3:00 PM", emoji: "🛣️", title: "Check Out & Highway Return", desc: "Drive Madurai → Thiruvananthapuram (~300 km, ~6 hrs)." },
+          { time: "9:00 PM – 9:30 PM", emoji: "🏡", title: "Arrive in Thiruvananthapuram", desc: "Home sweet home! (Or leave around 12:30 PM to reach by 7:00–7:30 PM.)" }
+        ]
+      }
+    };
+
+    const staysData = [
+      { city: "munnar", tag: "Night 1 • Munnar", name: "Hotel Emerald Inn", loc: "Silent Valley Rd", desc: "Valley & tea plantation views, free breakfast included.", badge: "🌄 Valley View" },
+      { city: "munnar", tag: "Night 1 • Munnar", name: "Green View Holiday Inn", loc: "Old Munnar near KSRTC", desc: "Rooftop terrace & central access. Front desk: 6 AM – 10 PM.", badge: "🚌 Near KSRTC" },
+      { city: "munnar", tag: "Night 1 • Munnar", name: "Hotel Arul Mount", loc: "Vatanappally", desc: "Dorms, private rooms, and on-site restaurant.", badge: "🕒 Open 24 hrs" },
+      { city: "munnar", tag: "Night 1 • Munnar", name: "The Regency Hotel & Ac Mist-Munnar (VSSS)", loc: "Near Munnar Town", desc: "Convenient budget stays close to town center.", badge: "🕒 Open 24 hrs" },
+      { city: "madurai", tag: "Night 2 • Madurai", name: "Hotel Temple View", loc: "Dhanappa Mudali St", desc: "Rooftop temple views. Confirm late 11 PM check-in ahead.", badge: "🛕 Temple View" },
+      { city: "madurai", tag: "Night 2 • Madurai", name: "Hotel Vijay", loc: "Near Periyar Shopping Complex", desc: "Functional budget rooms, ideal for your late arrival.", badge: "🕒 Open 24 hrs" },
+      { city: "madurai", tag: "Night 2 • Madurai", name: "Hotel Pearls", loc: "W Perumal Maistry St", desc: "No-nonsense rooms with parking & rooftop terrace.", badge: "🅿️ Parking" },
+      { city: "madurai", tag: "Night 2 • Madurai", name: "Abirami Royal Residency & P.K.R Residency", loc: "Mahaboopalayam / K K Nagar", desc: "Comfortable budget options; P.K.R Residency is open 24 hrs.", badge: "🕒 24 hr Option" }
+    ];
+
+    const foodData = [
+      { city: "munnar", emoji: "🍛", name: "MUNNAR MESS", hours: "7:00 AM – 11:00 PM", note: "Popular local budget mess near Munnar Market." },
+      { city: "munnar", emoji: "🥗", name: "Saravana Bhavan", hours: "7:00 AM – 9:30 PM", note: "MG Rd • Reliable vegetarian meals all day." },
+      { city: "palani", emoji: "🍽️", name: "SHREE LAKSHMI BHAVAN A/C", hours: "7:00 AM – 10:30 PM", note: "Kodaikanal Rd • Great post-darshan dinner stop." },
+      { city: "palani", emoji: "🥘", name: "Chellam Canteen (Since 1957)", hours: "7:00 AM – 10:00 PM", note: "Classic heritage budget eatery on Dindigul Rd." },
+      { city: "palani", emoji: "🌙", name: "Sri Annapoorna / Nalapakam / Hotel Gowri KKrishna", hours: "Open until 10:30 – 11:30 PM", note: "Late-night vegetarian options near the temple." },
+      { city: "madurai", emoji: "🥞", name: "Sree Sabarees", hours: "6:00 AM – 11:30 PM", note: "Town Hall Rd • Iconic South Indian tiffin & meals." },
+      { city: "madurai", emoji: "🍛", name: "Gowri Parvathi Bhavan & Madurai Food Palace", hours: "7 AM–11 PM / 24 hrs", note: "KK Nagar & Vandiyur (Food Palace is open 24 hrs)." },
+      { city: "madurai", emoji: "🍨", name: "Madurai Famous Jigarthanda LLP (Since 1977)", hours: "10:00 AM – 10:30 PM", note: "Must-try chilled Madurai specialty before driving home!" }
+    ];
+
+    const checklistItems = [
+      { id: "jacket", label: "Warm jacket / hoodie (chilly Munnar mornings)" },
+      { id: "attire", label: "Traditional attire for Palani & Meenakshi temples" },
+      { id: "ids", label: "ID proofs (Aadhaar / Driving License)" },
+      { id: "power", label: "Power bank & phone chargers" },
+      { id: "meds", label: "Motion sickness meds (ghat roads)" },
+      { id: "snacks", label: "Water bottle & road-trip snacks" },
+      { id: "cash", label: "Cash for temple queues, winch & rope car" }
+    ];
+
+    // ---------- 2. HERO PARTICLES & PARALLAX ----------
+    function initHeroEffects() {
+      const container = document.getElementById('hero-particles');
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'particle';
+        const size = Math.random() * 6 + 3;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.bottom = `${Math.random() * 35}%`;
+        dot.style.animationDuration = `${Math.random() * 5 + 4}s`;
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        container.appendChild(dot);
+      }
+
+      // Subtle scroll parallax on hero SVG
+      const parallaxBg = document.getElementById('parallax-bg');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < 400) {
+          parallaxBg.style.transform = `translateY(${y * 0.22}px)`;
+        }
+      }, { passive: true });
+    }
+
+    // ---------- 3. ANIMATED STAT COUNTERS ----------
+    function animateCounters() {
+      document.querySelectorAll('.stat-counter').forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1100;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ---------- 4. SCHEDULE TIMELINE & TABS ----------
+    function switchDay(day) {
+      // Update tab styles
+      document.querySelectorAll('.day-tab').forEach((btn, idx) => {
+        const d = idx + 1;
+        btn.className = 'day-tab rounded-xl py-2.5 text-xs font-extrabold transition-all';
+        if (d === day) {
+          const activeColors = {
+            1: 'bg-emerald-600 text-white shadow-md',
+            2: 'bg-amber-500 text-white shadow-md',
+            3: 'bg-rose-600 text-white shadow-md'
+          };
+          btn.className += ' ' + activeColors[d];
+        } else {
+          btn.className += ' text-slate-600 hover:text-slate-900';
+        }
+      });
+
+      const data = scheduleData[day];
+      const container = document.getElementById('timeline-container');
+      container.classList.remove('tab-animate');
+      void container.offsetWidth; // trigger reflow for animation
+      container.classList.add('tab-animate');
+
+      const itemsHtml = data.items.map((item, i) => `
+        <div class="relative pl-7 pb-5 ${i === data.items.length - 1 ? 'pb-1' : ''}">
+          ${i !== data.items.length - 1 ? '<div class="absolute left-[9px] top-4 bottom-0 w-0.5 bg-slate-200"></div>' : ''}
+          <div class="pulse-dot absolute left-1 top-1.5 h-3 w-3 rounded-full ${data.dotColor}"></div>
+          <div class="glass-card rounded-2xl p-3.5 shadow-sm border border-slate-200/70">
+            <span class="inline-block rounded-lg px-2 py-0.5 text-[10px] font-extrabold ${data.badgeBg}">${item.time}</span>
+            <h3 class="mt-1.5 text-sm font-extrabold text-slate-900">${item.emoji} ${item.title}</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 whitespace-pre-line">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="mb-3 px-1">
+          <p class="text-xs font-extrabold text-slate-800">${data.title}</p>
+          <p class="text-[11px] text-slate-500">${data.subtitle}</p>
+        </div>
+        <div>${itemsHtml}</div>
+      `;
+    }
+
+    // ---------- 5. STAYS FILTER ----------
+    function filterStays(city) {
+      document.querySelectorAll('.stay-pill').forEach(btn => {
+        const active = btn.dataset.stayFilter === city;
+        btn.className = active
+          ? 'stay-pill rounded-full px-4 py-1.5 text-xs font-bold bg-slate-900 text-white shadow-sm transition'
+          : 'stay-pill rounded-full px-4 py-1.5 text-xs font-bold bg-white text-slate-600 border border-slate-200 transition';
+      });
+
+      const list = document.getElementById('stays-list');
+      const filtered = city === 'all' ? staysData : staysData.filter(s => s.city === city);
+      list.innerHTML = filtered.map(s => `
+        <div class="filter-item tab-animate glass-card rounded-2xl p-3.5 shadow-sm border border-slate-200/70">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider ${s.city === 'munnar' ? 'text-emerald-700' : 'text-rose-700'}">${s.tag}</span>
+              <h3 class="text-sm font-extrabold text-slate-900 mt-0.5">${s.name}</h3>
+              <p class="text-[11px] font-medium text-slate-500">📍 ${s.loc}</p>
+            </div>
+            <span class="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-700">${s.badge}</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---------- 6. FOOD FILTER ----------
+    function filterFood(city) {
+      document.querySelectorAll('.food-pill').forEach(btn => {
+        const active = btn.dataset.foodFilter === city;
+        btn.className = active
+          ? 'food-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold bg-slate-900 text-white shadow-sm transition'
+          : 'food-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-bold bg-white text-slate-600 border border-slate-200 transition';
+      });
+
+      const list = document.getElementById('food-list');
+      const filtered = city === 'all' ? foodData : foodData.filter(f => f.city === city);
+      const cityColors = {
+        munnar: 'bg-emerald-50 text-emerald-800',
+        palani: 'bg-amber-50 text-amber-800',
+        madurai: 'bg-rose-50 text-rose-800'
+      };
+      list.innerHTML = filtered.map(f => `
+        <div class="filter-item tab-animate glass-card rounded-2xl p-3.5 shadow-sm border border-slate-200/70 flex items-start gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-lg">${f.emoji}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-slate-900 truncate">${f.name}</h3>
+              <span class="shrink-0 rounded-md px-2 py-0.5 text-[10px] font-bold capitalize ${cityColors[f.city]}">${f.city}</span>
+            </div>
+            <p class="text-[11px] font-semibold text-slate-500 mt-0.5">🕒 ${f.hours}</p>
+            <p class="text-xs text-slate-600 mt-1">${f.note}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- 7. INTERACTIVE CHECKLIST + LOCALSTORAGE + CONFETTI ----------
+    const STORAGE_KEY = 'ny2027_trip_checklist';
+    let checkedState = {};
+    let celebrated = false;
+
+    function loadChecklist() {
+      try {
+        checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        checkedState = {};
+      }
+      renderChecklist();
+    }
+
+    function toggleCheck(id) {
+      checkedState[id] = !checkedState[id];
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (e) {}
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      container.innerHTML = checklistItems.map(item => {
+        const isChecked = !!checkedState[item.id];
+        return `
+          <label onclick="toggleCheck('${item.id}')" class="flex items-center gap-3 rounded-2xl p-3 border cursor-pointer transition active:scale-[0.99] ${isChecked ? 'bg-emerald-50/80 border-emerald-200' : 'bg-white border-slate-200/80'}">
+            <div class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition ${isChecked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'}">
+              ${isChecked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+            <span class="text-xs font-semibold transition ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">${item.label}</span>
+          </label>
+        `;
+      }).join('');
+
+      const doneCount = checklistItems.filter(i => checkedState[i.id]).length;
+      const pct = Math.round((doneCount / checklistItems.length) * 100);
+      document.getElementById('checklist-percent').textContent = `${pct}%`;
+      document.getElementById('checklist-bar').style.width = `${pct}%`;
+
+      const doneBanner = document.getElementById('checklist-done');
+      if (pct === 100) {
+        doneBanner.classList.remove('hidden');
+        if (!celebrated) {
+          celebrated = true;
+          launchConfetti();
+        }
+      } else {
+        doneBanner.classList.add('hidden');
+        celebrated = false;
+      }
+    }
+
+    // Confetti Burst Animation
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#10b981', '#f59e0b', '#ec4899', '#38bdf8', '#fde047'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height * 0.55,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -14 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12
+      }));
+
+      let frames = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.38;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // ---------- 8. COPY FOR WHATSAPP + TOAST ----------
+    function copyWhatsAppSummary() {
+      const summary = [
+        "🚗 *New Year Weekend Road Trip (Jan 1–3, 2027)*",
+        "Route: TVM → Munnar (N1) → Palani → Madurai (N2) → TVM",
+        "",
+        "🌿 *Day 1 (Fri, Jan 1):* Depart TVM 5:00 AM → Munnar check-in & sightseeing (Attukad Waterfalls, Tea Museum, Headworks Dam).",
+        "🛕 *Day 2 (Sat, Jan 2):* Eravikulam National Park, Mattupetty Dam & Echo Point → Drive to Palani (4 PM Darshan) → Drive to Madurai (Night stay).",
+        "🏛️ *Day 3 (Sun, Jan 3):* Meenakshi Amman Temple (6:30 AM), Pudhu Mandapam, Nayakkar Palace, Koodal Azhagar Temple, Jigarthanda → Return to TVM by 9:00–9:30 PM.",
+        "",
+        "⚠️ Note: Pack warm clothes for Munnar & traditional attire for temples!"
+      ].join("\n");
+
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast("Trip summary copied for WhatsApp!");
+      } catch (e) {
+        showToast("Unable to copy automatically.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('-translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('-translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    // ---------- 9. SCROLL REVEAL & ACTIVE BOTTOM NAV ----------
+    function initObservers() {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+      // Active bottom nav highlight on scroll
+      const sections = ['overview', 'schedule', 'stays', 'food', 'checklist'];
+      const navObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll('.nav-link').forEach(link => {
+              const isActive = link.dataset.nav === id;
+              link.className = isActive
+                ? 'nav-link flex flex-col items-center justify-center rounded-xl py-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 transition'
+                : 'nav-link flex flex-col items-center justify-center rounded-xl py-1 text-[10px] font-semibold text-slate-500 hover:text-slate-900 transition';
+            });
+          }
+        });
+      }, { rootMargin: '-30% 0px -55% 0px' });
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) navObs.observe(el);
+      });
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroEffects();
+      animateCounters();
+      switchDay(1);
+      filterStays('all');
+      filterFood('all');
+      loadChecklist();
+      initObservers();
+    });
+  </script>
+</body>
+</html>
